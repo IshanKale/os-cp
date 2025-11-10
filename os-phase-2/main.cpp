@@ -43,7 +43,8 @@ private:
 
         pcb.jobID = pcb.TLL = pcb.TTL = pcb.TTC = pcb.LLC = 0;
         PTR=PTE=pageNo=-1;
-        fill(pageTable,pageTable + sizeof(pageTable), 0);
+    // sizeof(pageTable) is bytes, so divide by element size to get element count
+    fill(pageTable, pageTable + (sizeof(pageTable) / sizeof(pageTable[0])), 0);
         pageTablePTR = 0;
         Terminate=false;
     }
